@@ -108,7 +108,7 @@ wrangler pages deploy dist --project-name my-astro-site --branch main
 
 ## 4. 环境与工具
 
-- Node.js `>=18`（本项目构建环境为 v22.23.4）
+- Node.js `22`（`package.json` 中 `engines.node` 声明为 `"22"`，本项目构建环境为 v22.23.4）
 - npm `10.9.9`
 - Wrangler `4.173.1`（本机已安装并登录）
 - GitHub CLI `gh 2.106.1`（用于创建/管理仓库）
@@ -125,4 +125,5 @@ wrangler pages deploy dist --project-name my-astro-site --branch main
   ```
   浏览器打开 `https://github.com/login/device` 输入返回的 `user_code` 授权，再用 `access_token` 执行 `gh auth login --with-token`。设备码有效期约 15 分钟，过期需重新生成。
 - **Pages 项目类型**：「直接上传」与「Git 集成」是两种模式，直接上传项目无法原地切换为 Git 集成；若需改为 Git 集成，删除旧项目后新建同名项目即可（内容可从 GitHub 完整重建）。
+- **Cloudflare 构建 Node 版本**：Cloudflare Pages 默认使用 Node 18/20，而本项目 `engines.node` 要求 Node 22。仅改 `package.json` 不会改变 Cloudflare 的构建环境，必须在 Cloudflare 项目 → Settings → Environment variables 中添加 `NODE_VERSION = 22`（ Production 和 Preview 都加），否则构建会因 Node 版本不满足而失败。
 - **验证线上访问**：`curl -s -o /dev/null -w "%{http_code}" https://my-astro-site.pages.dev`
