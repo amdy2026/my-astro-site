@@ -1,16 +1,192 @@
 ---
+const title = 'my-astro-site';
+const description = '一个用 Astro 构建、通过 Cloudflare Pages Git 集成自动部署的静态站点。';
 ---
 
-<html lang="en">
+<html lang="zh-CN">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<meta name="description" content={description} />
+		<title>{title}</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<main>
+			<section class="hero">
+				<span class="badge">Astro + Cloudflare Pages</span>
+				<h1>{title}</h1>
+				<p class="lead">{description}</p>
+				<p class="sub">每次推送到 <code>main</code> 分支，Cloudflare 都会自动构建并部署到生产域名。</p>
+				<div class="actions">
+					<a class="btn primary" href="https://github.com/amdy2026/my-astro-site" target="_blank" rel="noopener">查看源码 →</a>
+					<a class="btn" href="https://astro.build" target="_blank" rel="noopener">了解 Astro</a>
+				</div>
+			</section>
+
+			<section class="features">
+				<article class="card">
+					<div class="card-icon">⚡</div>
+					<h2>极速静态</h2>
+					<p>纯静态输出，零 JavaScript 开销，由 Astro 构建到 <code>dist/</code>。</p>
+				</article>
+				<article class="card">
+					<div class="card-icon">🔄</div>
+					<h2>自动部署</h2>
+					<p>基于 Git 集成，<code>git push</code> 即触发构建与发布，无需手动操作。</p>
+				</article>
+				<article class="card">
+					<div class="card-icon">🌍</div>
+					<h2>全球加速</h2>
+					<p>托管在 Cloudflare Pages，借助全球 CDN 网络快速分发。</p>
+				</article>
+			</section>
+
+			<footer>
+				<p>使用 <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> 构建 · 部署于 <a href="https://pages.cloudflare.com" target="_blank" rel="noopener">Cloudflare Pages</a></p>
+			</footer>
+		</main>
 	</body>
 </html>
+
+<style>
+	:root {
+		color-scheme: light dark;
+		--bg: #ffffff;
+		--fg: #1a1a1a;
+		--muted: #5a5a5a;
+		--border: #e5e5e5;
+		--card-bg: #fafafa;
+		--accent: #6d28d9;
+		--accent-hover: #5b21b6;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--bg: #0f0f11;
+			--fg: #f5f5f5;
+			--muted: #a3a3a3;
+			--border: #2a2a2e;
+			--card-bg: #17171a;
+			--accent: #a78bfa;
+			--accent-hover: #c4b5fd;
+		}
+	}
+
+	* { box-sizing: border-box; }
+
+	body {
+		margin: 0;
+		background: var(--bg);
+		color: var(--fg);
+		font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+		line-height: 1.6;
+	}
+
+	main {
+		max-width: 860px;
+		margin: 0 auto;
+		padding: 80px 24px 48px;
+	}
+
+	.hero { text-align: center; padding-bottom: 64px; }
+
+	.badge {
+		display: inline-block;
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--accent);
+		border: 1px solid var(--accent);
+		border-radius: 999px;
+		padding: 4px 14px;
+		margin-bottom: 24px;
+	}
+
+	h1 {
+		font-size: clamp(2.5rem, 8vw, 4rem);
+		margin: 0 0 16px;
+		letter-spacing: -0.02em;
+	}
+
+	.lead {
+		font-size: 1.25rem;
+		color: var(--fg);
+		max-width: 620px;
+		margin: 0 auto 12px;
+	}
+
+	.sub { color: var(--muted); margin: 0 auto 32px; }
+
+	code {
+		background: var(--card-bg);
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		padding: 1px 6px;
+		font-size: 0.9em;
+	}
+
+	.actions {
+		display: flex;
+		gap: 12px;
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+
+	.btn {
+		display: inline-block;
+		padding: 10px 20px;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		color: var(--fg);
+		text-decoration: none;
+		font-weight: 600;
+		transition: border-color 0.2s, background 0.2s;
+	}
+
+	.btn:hover { border-color: var(--accent); }
+
+	.btn.primary {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: #fff;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		.btn.primary { color: #0f0f11; }
+	}
+
+	.btn.primary:hover { background: var(--accent-hover); }
+
+	.features {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 16px;
+	}
+
+	.card {
+		background: var(--card-bg);
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		padding: 24px;
+	}
+
+	.card-icon { font-size: 28px; margin-bottom: 12px; }
+
+	.card h2 { font-size: 1.1rem; margin: 0 0 8px; }
+
+	.card p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+
+	footer {
+		text-align: center;
+		color: var(--muted);
+		font-size: 0.9rem;
+		margin-top: 64px;
+		padding-top: 24px;
+		border-top: 1px solid var(--border);
+	}
+
+	footer a { color: var(--accent); text-decoration: none; }
+	footer a:hover { text-decoration: underline; }
+</style>
